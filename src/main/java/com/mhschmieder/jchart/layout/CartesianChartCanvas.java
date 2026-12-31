@@ -31,7 +31,7 @@
 package com.mhschmieder.jchart.layout;
 
 import com.mhschmieder.jgraphics.render.HighlightStroke;
-import com.mhschmieder.jmath.util.MathConstants;
+import com.mhschmieder.jmath.util.Trigonometry;
 import com.mhschmieder.jmath.util.XMath;
 import com.mhschmieder.jmath.util.XPrecision;
 
@@ -1055,13 +1055,13 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
             final int labelY = uly + ( int ) StrictMath.round(
                     0.5d * ( ( lry - uly ) + stringWidth ) );
             g2.translate( labelX, labelY );
-            g2.rotate( -MathConstants.HALF_PI );
+            g2.rotate( -Trigonometry.HALF_PI );
             // int labelOffsetX = (int)Math.round(-0.5d * stringWidth);
             // int labelOffsetY =
             // (int)Math.round(-labelFontMetrics.getDescent());
             // g2.drawString(yLabel, labelOffsetX, labelOffsetY);
             g2.drawString( yLabel, 0, 0 );
-            g2.rotate( MathConstants.HALF_PI );
+            g2.rotate( Trigonometry.HALF_PI );
             g2.translate( -labelX, -labelY );
             if ( yUnitsSublabel != null ) {
                 final int unitsX = ( int ) StrictMath.round(
@@ -1070,14 +1070,14 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
                 final int unitsY = labelY
                                    - labelFontMetrics.stringWidth( yLabel );
                 g2.translate( unitsX, unitsY );
-                g2.rotate( -MathConstants.HALF_PI );
+                g2.rotate( -Trigonometry.HALF_PI );
                 // int unitsXOffset = labelFontMetrics.stringWidth(yLabel);
                 // int unitsYOffset =
                 // (int)Math.round(-unitsFontMetrics.getDescent());
                 g2.setFont( unitsFont );
                 // g2.drawString(_units, unitsxOffset, unitsyOffset);
                 g2.drawString( yUnitsSublabel, 0, 0 );
-                g2.rotate( MathConstants.HALF_PI );
+                g2.rotate( Trigonometry.HALF_PI );
                 g2.translate( -unitsX, -unitsY );
             }
 

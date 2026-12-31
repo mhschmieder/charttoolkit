@@ -32,7 +32,7 @@ package com.mhschmieder.jchart.layout;
 
 import com.mhschmieder.jgraphics.color.ColorUtilities;
 import com.mhschmieder.jgraphics.font.FontUtilities;
-import com.mhschmieder.jmath.util.MathConstants;
+import com.mhschmieder.jmath.util.XMath;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -565,13 +565,13 @@ public class SemiLogRPolarPlot extends ChartCanvas {
         final double outerRatio = ( ( int ) StrictMath.IEEEremainder( ( yTics.length
                                                                   - 1 ), 4.0d )
                                     == 0 )
-                                  ? MathConstants.FIVE_EIGHTHS
-                                  : MathConstants.TWO_THIRDS;
+                                  ? XMath.FIVE_EIGHTHS
+                                  : XMath.TWO_THIRDS;
         final double innerRatio = ( ( int ) StrictMath.IEEEremainder( ( yTics.length
                                                                   - 1 ), 4.0d )
                                     == 0 )
-                                  ? MathConstants.ONE_FOURTH
-                                  : MathConstants.ONE_THIRD;
+                                  ? XMath.ONE_FOURTH
+                                  : XMath.ONE_THIRD;
 
         // Draw every five degrees for the outer rings.
         for ( int i = 0; i < 360; i = i + 5 ) {
@@ -709,9 +709,9 @@ public class SemiLogRPolarPlot extends ChartCanvas {
             // );
             // final int stringHeight = fontMetrics.getHeight();
             final double temp1 = yTics[ i ] * StrictMath.sin(
-                    MathConstants.ONE_EIGHTH * StrictMath.PI );
+                    XMath.ONE_EIGHTH * StrictMath.PI );
             final double temp2 = yTics[ i ] * StrictMath.cos(
-                    MathConstants.ONE_EIGHTH * StrictMath.PI );
+                    XMath.ONE_EIGHTH * StrictMath.PI );
             graphicsContext.drawString( yTicLabels[ i ],
                                         ( int ) (
                                                 ( ulx + ( chartSize.width / 2 )
