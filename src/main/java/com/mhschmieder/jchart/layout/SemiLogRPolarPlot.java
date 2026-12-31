@@ -32,8 +32,7 @@ package com.mhschmieder.jchart.layout;
 
 import com.mhschmieder.jgraphics.color.ColorUtilities;
 import com.mhschmieder.jgraphics.font.FontUtilities;
-import com.mhschmieder.jmath.MathConstants;
-import org.apache.commons.math3.util.FastMath;
+import com.mhschmieder.jmath.util.MathConstants;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -304,8 +303,8 @@ public class SemiLogRPolarPlot extends ChartCanvas {
      *         this chart
      */
     protected final boolean contains( final Point2D point2D ) {
-        final Point point = new Point( ( int ) Math.round( point2D.getX() ),
-                                       ( int ) Math.round( point2D.getY() ) );
+        final Point point = new Point( ( int ) StrictMath.round( point2D.getX() ),
+                                       ( int ) StrictMath.round( point2D.getY() ) );
         return super.contains( point );
     }
 
@@ -486,11 +485,11 @@ public class SemiLogRPolarPlot extends ChartCanvas {
             // and 90 degrees to point east, whereas the convention for linear
             // charts is for 0 degrees to point east and 90 degrees to point
             // north.
-            x1 = xValuesNormalized[ j ] * ( Math.sin( yValues[ j ] ) * yScale );
-            y1 = xValuesNormalized[ j ] * ( Math.cos( yValues[ j ] ) * yScale );
-            x2 = xValuesNormalized[ j + 1 ] * ( Math.sin( yValues[ j + 1 ] )
+            x1 = xValuesNormalized[ j ] * ( StrictMath.sin( yValues[ j ] ) * yScale );
+            y1 = xValuesNormalized[ j ] * ( StrictMath.cos( yValues[ j ] ) * yScale );
+            x2 = xValuesNormalized[ j + 1 ] * ( StrictMath.sin( yValues[ j + 1 ] )
                                                 * yScale );
-            y2 = xValuesNormalized[ j + 1 ] * ( Math.cos( yValues[ j + 1 ] )
+            y2 = xValuesNormalized[ j + 1 ] * ( StrictMath.cos( yValues[ j + 1 ] )
                                                 * yScale );
             final Line2D.Double line = new Line2D.Double(
                     ulx + ( 0.5d * chartSize.width ) + x1,
@@ -536,8 +535,8 @@ public class SemiLogRPolarPlot extends ChartCanvas {
         final double w1 = 2.0d * yMax * yScale;
         final double h1 = 2.0d * yMax * yScale;
         final Ellipse2D ellipse = new Ellipse2D.Double(
-                ( ulx + Math.round( 0.5d * chartSize.width ) ) - x1,
-                ( uly + Math.round( 0.5d * chartSize.height ) ) - y1,
+                ( ulx + StrictMath.round( 0.5d * chartSize.width ) ) - x1,
+                ( uly + StrictMath.round( 0.5d * chartSize.height ) ) - y1,
                 w1,
                 h1 );
         g2.draw( ellipse );
@@ -563,12 +562,12 @@ public class SemiLogRPolarPlot extends ChartCanvas {
         // NOTE: This is a bit of a hack, to select 1/4 to 5/8 radial distance
         // for the switch-over from 5 to 10 degree increments, vs. 1/3 to 2/3
         // radial distance.
-        final double outerRatio = ( ( int ) Math.IEEEremainder( ( yTics.length
+        final double outerRatio = ( ( int ) StrictMath.IEEEremainder( ( yTics.length
                                                                   - 1 ), 4.0d )
                                     == 0 )
                                   ? MathConstants.FIVE_EIGHTHS
                                   : MathConstants.TWO_THIRDS;
-        final double innerRatio = ( ( int ) Math.IEEEremainder( ( yTics.length
+        final double innerRatio = ( ( int ) StrictMath.IEEEremainder( ( yTics.length
                                                                   - 1 ), 4.0d )
                                     == 0 )
                                   ? MathConstants.ONE_FOURTH
@@ -576,8 +575,8 @@ public class SemiLogRPolarPlot extends ChartCanvas {
 
         // Draw every five degrees for the outer rings.
         for ( int i = 0; i < 360; i = i + 5 ) {
-            final double temp1 = yMax * Math.sin( Math.toRadians( i ) );
-            final double temp2 = yMax * Math.cos( Math.toRadians( i ) );
+            final double temp1 = yMax * StrictMath.sin( StrictMath.toRadians( i ) );
+            final double temp2 = yMax * StrictMath.cos( StrictMath.toRadians( i ) );
             final Line2D line = new Line2D.Double(
                     ulx + ( 0.5d * chartSize.width ) + ( outerRatio * temp1
                                                          * yScale ),
@@ -590,8 +589,8 @@ public class SemiLogRPolarPlot extends ChartCanvas {
 
         // Draw every ten degrees for the center rings.
         for ( int i = 0; i < 360; i = i + 10 ) {
-            final double temp1 = yMax * Math.sin( Math.toRadians( i ) );
-            final double temp2 = yMax * Math.cos( Math.toRadians( i ) );
+            final double temp1 = yMax * StrictMath.sin( StrictMath.toRadians( i ) );
+            final double temp2 = yMax * StrictMath.cos( StrictMath.toRadians( i ) );
             final Line2D line = new Line2D.Double(
                     ulx + ( 0.5d * chartSize.width ) + ( innerRatio * temp1
                                                          * yScale ),
@@ -606,8 +605,8 @@ public class SemiLogRPolarPlot extends ChartCanvas {
 
         // Draw every forty-five degrees to link the labels to the center.
         for ( int i = 0; i < 360; i = i + 45 ) {
-            final double temp1 = yMax * Math.sin( Math.toRadians( i ) );
-            final double temp2 = yMax * Math.cos( Math.toRadians( i ) );
+            final double temp1 = yMax * StrictMath.sin( StrictMath.toRadians( i ) );
+            final double temp2 = yMax * StrictMath.cos( StrictMath.toRadians( i ) );
             final Line2D line = new Line2D.Double(
                     ulx + ( 0.5d * chartSize.width ),
                     uly + ( 0.5d * chartSize.height ),
@@ -649,7 +648,7 @@ public class SemiLogRPolarPlot extends ChartCanvas {
         final float maxFontSize = 8f;
         final int maxCharacterHeight = ( getHeight() - chartSize.height - uly )
                                        / 2;
-        final int maxStringWidth = ( int ) Math.round( 0.5d * ulx );
+        final int maxStringWidth = ( int ) StrictMath.round( 0.5d * ulx );
         final Font labelFontCandidate = getFont().deriveFont( Font.PLAIN, 12f );
         final FontMetrics fontMetrics = FontUtilities.pickFont( graphicsContext,
                                                                 labelFontCandidate,
@@ -683,20 +682,20 @@ public class SemiLogRPolarPlot extends ChartCanvas {
             // point north.
             final double temp1 =
                     ( yMax + ( ( 4 + ( 0.5d * stringWidth ) ) / yScale ) )
-                    * Math.sin( Math.toRadians( i ) );
+                    * StrictMath.sin( StrictMath.toRadians( i ) );
             final double temp2 =
                     ( yMax + ( ( 4 + ( 0.5d * stringHeight ) ) / yScale ) )
-                    * Math.cos( Math.toRadians( i ) );
+                    * StrictMath.cos( StrictMath.toRadians( i ) );
             graphicsContext.drawString( s,
-                                        ( int ) ( ( ulx + Math.round(
+                                        ( int ) ( ( ulx + StrictMath.round(
                                                 0.5d * chartSize.width ) + (
                                                             temp1 * yScale ) )
-                                                  - Math.round(
+                                                  - StrictMath.round(
                                                 0.5d * stringWidth ) ),
-                                        ( int ) ( ( ( uly + Math.round(
+                                        ( int ) ( ( ( uly + StrictMath.round(
                                                 0.5d * chartSize.height ) ) - (
                                                             temp2 * yScale )
-                                                    - fudge ) + Math.round(
+                                                    - fudge ) + StrictMath.round(
                                                 0.5d * stringHeight ) ) );
         }
 
@@ -709,10 +708,10 @@ public class SemiLogRPolarPlot extends ChartCanvas {
             // final int stringWidth = fontMetrics.stringWidth( yTicLabels[ i ]
             // );
             // final int stringHeight = fontMetrics.getHeight();
-            final double temp1 = yTics[ i ] * Math.sin(
-                    MathConstants.ONE_EIGHTH * Math.PI );
-            final double temp2 = yTics[ i ] * Math.cos(
-                    MathConstants.ONE_EIGHTH * Math.PI );
+            final double temp1 = yTics[ i ] * StrictMath.sin(
+                    MathConstants.ONE_EIGHTH * StrictMath.PI );
+            final double temp2 = yTics[ i ] * StrictMath.cos(
+                    MathConstants.ONE_EIGHTH * StrictMath.PI );
             graphicsContext.drawString( yTicLabels[ i ],
                                         ( int ) (
                                                 ( ulx + ( chartSize.width / 2 )
@@ -777,9 +776,9 @@ public class SemiLogRPolarPlot extends ChartCanvas {
             final int stringWidth = fontMetrics.stringWidth( ( xLabel
                                                                + xUnits ) );
             final int stringHeight = fontMetrics.getHeight();
-            final int xPos = ulx + ( int ) Math.round(
+            final int xPos = ulx + ( int ) StrictMath.round(
                     0.5d * ( chartSize.width - stringWidth ) );
-            final int yPos = uly + chartSize.height + ( int ) Math.round(
+            final int yPos = uly + chartSize.height + ( int ) StrictMath.round(
                     0.5d * ( 3.0d * stringHeight ) );
             graphicsContext.drawString( xLabel, xPos, yPos );
 
@@ -887,8 +886,8 @@ public class SemiLogRPolarPlot extends ChartCanvas {
             xMin = xValues[ 0 ];
             xMax = xValues[ 0 ];
             for ( int j = 1; j < xValues.length; j++ ) {
-                xMin = FastMath.min( xMin, xValues[ j ] );
-                xMax = FastMath.max( xMax, xValues[ j ] );
+                xMin = StrictMath.min( xMin, xValues[ j ] );
+                xMax = StrictMath.max( xMax, xValues[ j ] );
             }
 
             // Calculate limits for plot, and set values.
@@ -914,11 +913,11 @@ public class SemiLogRPolarPlot extends ChartCanvas {
         final double yBottomMargin = 0.075d;
 
         // Calculate the _size and location of the "chart" area in pixels.
-        ulx = ( int ) Math.round( getWidth() * xLeftMargin );
-        uly = ( int ) Math.round( getHeight() * yTopMargin );
-        chartSize.width = ( int ) Math.round(
+        ulx = ( int ) StrictMath.round( getWidth() * xLeftMargin );
+        uly = ( int ) StrictMath.round( getHeight() * yTopMargin );
+        chartSize.width = ( int ) StrictMath.round(
                 getWidth() * ( 1f - xLeftMargin - xRightMargin ) );
-        chartSize.height = ( int ) Math.round(
+        chartSize.height = ( int ) StrictMath.round(
                 getHeight() * ( 1f - yTopMargin - yBottomMargin ) );
     }
 
@@ -928,12 +927,12 @@ public class SemiLogRPolarPlot extends ChartCanvas {
         // could have been resized or the data could have changed.
         // TODO: Debug the case of asymmetric scaling giving an
         // elliptical vs. circular grid.
-        xScale = ( Math.abs( xMax - xMin ) > 0 )
-                 ? FastMath.min( chartSize.width, chartSize.height ) / ( xMax
+        xScale = ( StrictMath.abs( xMax - xMin ) > 0 )
+                 ? StrictMath.min( chartSize.width, chartSize.height ) / ( xMax
                                                                          - xMin )
                  : 1;
-        yScale = ( Math.abs( yMax - yMin ) > 0 )
-                 ? ( 0.5d * FastMath.min( chartSize.width, chartSize.height ) )
+        yScale = ( StrictMath.abs( yMax - yMin ) > 0 )
+                 ? ( 0.5d * StrictMath.min( chartSize.width, chartSize.height ) )
                    / ( yMax - yMin )
                  : 1;
     }
@@ -997,15 +996,15 @@ public class SemiLogRPolarPlot extends ChartCanvas {
         // the display range, as this makes the plots consistent regardless of
         // the actual dynamic range of the data, for quick comparisons (that is,
         // uniform scale!).
-        low = ticinc * Math.floor( ymin / ticinc );
-        high = ticinc * Math.ceil( ymax / ticinc );
+        low = ticinc * StrictMath.floor( ymin / ticinc );
+        high = ticinc * StrictMath.ceil( ymax / ticinc );
         while ( high <= 0.0d ) {
             high += ticinc;
         }
         if ( ticrange != 0.0d ) {
             low = high - ticrange;
         }
-        tics = ( int ) Math.round( ( high - low ) / ticinc ) + 1;
+        tics = ( int ) StrictMath.round( ( high - low ) / ticinc ) + 1;
 
         // Adjust the data bounds such that the rounded lower bound is at zero,
         // since polar plotting assumes positive coordinates.

@@ -303,7 +303,7 @@ public abstract class ChartCanvas extends JxVectorizationPanel {
         final int maxCharacterHeight = uly - 15;
 
         // Get the maximum string width for determining Font Metrics.
-        final int maxStringWidth = ( int ) Math.round(
+        final int maxStringWidth = ( int ) StrictMath.round(
                 0.25d * ( 3.0d * chartSize.width ) );
 
         // Use the standard foreground color with the Title Font.
@@ -318,7 +318,7 @@ public abstract class ChartCanvas extends JxVectorizationPanel {
 
         // Center the Title over the charting region, not over the window.
         final int stringWidth = titleFontMetrics.stringWidth( chartTitle );
-        final int titleX = ulx + ( int ) Math.round(
+        final int titleX = ulx + ( int ) StrictMath.round(
                 0.5d * ( chartSize.width - stringWidth ) );
 
         // Vertical space for title, including the top padding above the title.
@@ -326,7 +326,7 @@ public abstract class ChartCanvas extends JxVectorizationPanel {
         // We assume a one-line title, and the title above the main chart.
         final int stringHeight = titleFontMetrics.getHeight();
         final int titleY = ( yExp == 0 )
-                           ? ( int ) Math.round( 0.5d * stringHeight ) + 2
+                           ? ( int ) StrictMath.round( 0.5d * stringHeight ) + 2
                              + chartInsets.top
                            : chartInsets.top;
 

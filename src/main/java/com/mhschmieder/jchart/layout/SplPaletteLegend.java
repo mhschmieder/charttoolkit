@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.jchart.layout;
 
-import org.apache.commons.math3.util.FastMath;
-
 import java.awt.Dimension;
 import java.awt.image.BufferedImage;
 import java.io.InputStream;
@@ -121,7 +119,7 @@ public final class SplPaletteLegend extends CartesianGraphicsCanvas {
                  ? 3
                  : 6
                : 12;
-        _numberOfDivs = ( int ) Math.floor( _dynamicRange / _div );
+        _numberOfDivs = ( int ) StrictMath.floor( _dynamicRange / _div );
 
         clearYTics();
         setYRange( -_dynamicRange, 0.0d );
@@ -143,7 +141,7 @@ public final class SplPaletteLegend extends CartesianGraphicsCanvas {
         final Dimension size = super.getPreferredSize();
         final Dimension minimumSize = super.getMinimumSize();
         final int newWidth
-                = ( int ) Math.round( FastMath.max( minimumSize.getWidth(),
+                = ( int ) StrictMath.round( StrictMath.max( minimumSize.getWidth(),
                                                     size.getWidth() * 0.25d ) );
         final Dimension newSize = new Dimension( newWidth,
                                                  ( int ) size.getHeight() );
@@ -156,7 +154,8 @@ public final class SplPaletteLegend extends CartesianGraphicsCanvas {
     @Override
     public Dimension getMaximumSize() {
         return new Dimension( 110,
-                              ( int ) Math.round( 110d / getAspectRatio() ) );
+                              ( int ) StrictMath.round( 110.0d
+                                                        / getAspectRatio() ) );
     }
 
     // Get the minimum size of this component as the smallest aesthetically
@@ -165,7 +164,7 @@ public final class SplPaletteLegend extends CartesianGraphicsCanvas {
     @Override
     public Dimension getMinimumSize() {
         return new Dimension( 60,
-                              ( int ) Math.round( 60d / getAspectRatio() ) );
+                              ( int ) StrictMath.round( 60.0d / getAspectRatio() ) );
     }
 
     public void updateScale( final float fScale ) {
@@ -195,9 +194,9 @@ public final class SplPaletteLegend extends CartesianGraphicsCanvas {
     public void updateSplRange( final double splMinimum,
                                 final double splMaximum ) {
         // Store the new dynamic range, and use it to update the labels.
-        _magMin = FastMath.abs( FastMath.max( splMinimum, splMaximum ) );
-        _magMax = FastMath.abs( FastMath.min( splMinimum, splMaximum ) );
-        _dynamicRange = FastMath.abs( _magMax - _magMin );
+        _magMin = StrictMath.abs( StrictMath.max( splMinimum, splMaximum ) );
+        _magMax = StrictMath.abs( StrictMath.min( splMinimum, splMaximum ) );
+        _dynamicRange = StrictMath.abs( _magMax - _magMin );
 
         // Update the axes from the current Dynamic Range and Scale Factor.
         updateAxes();

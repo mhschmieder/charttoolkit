@@ -36,7 +36,6 @@ import com.mhschmieder.jgraphics.shape.AttributedShape;
 import com.mhschmieder.jgraphics.shape.AttributedShapeContainer;
 import com.mhschmieder.jphysics.measure.DistanceConversion;
 import com.mhschmieder.jphysics.measure.DistanceUnit;
-import org.apache.commons.math3.util.FastMath;
 
 import java.awt.AlphaComposite;
 import java.awt.BasicStroke;
@@ -166,7 +165,7 @@ public class CartesianGraphicsCanvas extends CartesianChartCanvas {
                                        final boolean useFuzzyEq ) {
         if ( useFuzzyEq ) {
             // Add a fudge factor to account for floating point imprecision.
-            final double fudgeFactor = 0.02 * FastMath.max( rect.getWidth(),
+            final double fudgeFactor = 0.02 * StrictMath.max( rect.getWidth(),
                                                             rect.getHeight() );
             final Rectangle2D rect2 = new Rectangle2D.Double(
                     rect.getX() - fudgeFactor,
@@ -300,9 +299,9 @@ public class CartesianGraphicsCanvas extends CartesianChartCanvas {
         final double yBitsToPixelsScale = yScale * yPixelScale;
 
         // Find the sub-image bounds in pixels, converted from bits.
-        final int imageWidthPixels = ( int ) Math.round(
+        final int imageWidthPixels = ( int ) StrictMath.round(
                 rawSubImageWidthInBits * xBitsToPixelsScale );
-        final int imageHeightPixels = ( int ) Math.round(
+        final int imageHeightPixels = ( int ) StrictMath.round(
                 rawSubImageHeightInBits * yBitsToPixelsScale );
 
         // Adjust the plot origin for the differential, when the current zoom
@@ -310,13 +309,13 @@ public class CartesianGraphicsCanvas extends CartesianChartCanvas {
         final double xDifferential = _zoomCurrent.getX() - _imageBounds.getX();
         final double yDifferential = _zoomCurrent.getY() - _imageBounds.getY();
         final int plotXAdjusted = ( xDifferential < 0.0 )
-                                  ? plotX - ( int ) Math.round(
+                                  ? plotX - ( int ) StrictMath.round(
                 xDifferential * xPixelScale )
                                   : plotX;
         final int plotYAdjusted = ( yDifferential < 0.0 )
                                   ?
                                   ( ( plotY + plotHeight ) - imageHeightPixels )
-                                  + ( int ) Math.round(
+                                  + ( int ) StrictMath.round(
                                           yDifferential * yPixelScale )
                                   : ( ( plotY + plotHeight )
                                       - imageHeightPixels );
@@ -366,18 +365,18 @@ public class CartesianGraphicsCanvas extends CartesianChartCanvas {
         // NOTE: We have to round up for the origin, and round down for the
         // dimensions, as otherwise we run the risk of being one bit outside the
         // original image boundary. This should not affect accuracy, however.
-        final int imageX = ( int ) FastMath.ceil(
+        final int imageX = ( int ) StrictMath.ceil(
                 ( _imageBounds.getX() - _imagePlane.getX() ) * xScale );
-        final int imageY = ( int ) FastMath.ceil(
+        final int imageY = ( int ) StrictMath.ceil(
                 ( ( _imagePlane.getY() + _imagePlane.getHeight() ) - (
                         _imageBounds.getY() + _imageBounds.getHeight() ) )
                 * yScale );
-        final int imageWidth = ( int ) FastMath.max( 1,
-                                                     FastMath.floor(
+        final int imageWidth = ( int ) StrictMath.max( 1,
+                                                     StrictMath.floor(
                                                              _imageBounds.getWidth()
                                                              * xScale ) );
-        final int imageHeight = ( int ) FastMath.max( 1,
-                                                      FastMath.floor(
+        final int imageHeight = ( int ) StrictMath.max( 1,
+                                                      StrictMath.floor(
                                                               _imageBounds.getHeight()
                                                               * yScale ) );
 
@@ -988,20 +987,20 @@ public class CartesianGraphicsCanvas extends CartesianChartCanvas {
             final float aspectRatio = watermarkHeight
                                       / ( float ) watermarkWidth;
             final float scaleFactor = 0.75f;
-            watermarkWidth = Math.round( scaleFactor * imageWidth );
-            watermarkHeight = Math.round( watermarkWidth * aspectRatio );
+            watermarkWidth = StrictMath.round( scaleFactor * imageWidth );
+            watermarkHeight = StrictMath.round( watermarkWidth * aspectRatio );
 
             // Verify that the watermark is not clipped vertically. If it is,
             // rescale to 75% of image height.
             if ( watermarkHeight >= ( 0.95f * imageHeight ) ) {
-                watermarkHeight = FastMath.round( 0.75f * imageHeight );
-                watermarkWidth = FastMath.round(
+                watermarkHeight = StrictMath.round( 0.75f * imageHeight );
+                watermarkWidth = StrictMath.round(
                         watermarkHeight / aspectRatio );
             }
 
             // Guarantee at least one pixel in each direction.
-            watermarkWidth = FastMath.max( 1, watermarkWidth );
-            watermarkHeight = FastMath.max( 1, watermarkHeight );
+            watermarkWidth = StrictMath.max( 1, watermarkWidth );
+            watermarkHeight = StrictMath.max( 1, watermarkHeight );
 
             final AreaAveragingScaleFilter scaleFilter
                     = new AreaAveragingScaleFilter( watermarkWidth,

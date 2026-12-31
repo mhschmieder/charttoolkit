@@ -30,10 +30,9 @@
  */
 package com.mhschmieder.jchart.layout;
 
-import com.mhschmieder.jmath.MathConstants;
+import com.mhschmieder.jmath.util.MathConstants;
 import com.mhschmieder.jphysics.acoustics.FrequencySignalUtilities;
 import com.mhschmieder.jphysics.acoustics.RelativeBandwidth;
-import org.apache.commons.math3.util.FastMath;
 
 import java.awt.Dimension;
 
@@ -75,14 +74,14 @@ public final class PolarAmplitudePlot extends SemiLogRPolarPlot {
         // degrees
         // if the requested angle increment is not an integral divisor of 360.
         _numberOfPolarDataPoints =
-                ( int ) FastMath.floor( 360.0d / angleIncrementDegrees ) + 1;
+                ( int ) StrictMath.floor( 360.0d / angleIncrementDegrees ) + 1;
 
         // Initialize the invariant theta polar axis to a uniform default value.
         _theta = new double[ _numberOfPolarDataPoints ];
         double thetaDegrees = 0.0d;
         final int lastValidIndex = _numberOfPolarDataPoints - 1;
         for ( int i = 0; i < lastValidIndex; i++ ) {
-            _theta[ i ] = FastMath.toRadians( thetaDegrees );
+            _theta[ i ] = StrictMath.toRadians( thetaDegrees );
             thetaDegrees += angleIncrementDegrees;
         }
 
@@ -143,7 +142,7 @@ public final class PolarAmplitudePlot extends SemiLogRPolarPlot {
     //  set sizes of hosted components.
     @Override
     public Dimension getPreferredSize() {
-        return new Dimension( ( int ) FastMath.round(
+        return new Dimension( ( int ) StrictMath.round(
                 ( 0.5d * _polarResponseViewerWidth ) - 60d ),
                               _polarResponseViewerHeight - 100 );
     }

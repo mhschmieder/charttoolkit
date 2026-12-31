@@ -33,7 +33,6 @@ package com.mhschmieder.jchart.layout;
 import com.mhschmieder.jchart.chart.ChartType;
 import com.mhschmieder.jchart.chart.ChartUtilities;
 import com.mhschmieder.jgraphics.shape.ShapeUtilities;
-import org.apache.commons.math3.util.FastMath;
 
 import java.awt.AlphaComposite;
 import java.awt.Color;
@@ -136,7 +135,7 @@ public abstract class CartesianDataPlot extends CartesianChartCanvas {
                                       final long endY,
                                       final boolean clip ) {
         // Calculate the mid-point between the start point and end point.
-        final long midX = Math.round( 0.5d * ( startX + endX ) );
+        final long midX = StrictMath.round( 0.5d * ( startX + endX ) );
 
         // First, draw a bar line from the start point mid-way towards the end
         // point, at the start point's height.
@@ -166,9 +165,9 @@ public abstract class CartesianDataPlot extends CartesianChartCanvas {
         for ( int i = 0; i < numberOfCoordinates; i++ ) {
             // Use long here because these numbers can be quite large (when we
             // are zoomed out a lot).
-            final long xPos = ulx + Math.round(
+            final long xPos = ulx + StrictMath.round(
                     ( xCoordinates[ i ] - xMin ) * xScale );
-            final long yPos = lry - Math.round(
+            final long yPos = lry - StrictMath.round(
                     ( yCoordinates[ i ] - yMin ) * yScale );
 
             // NOTE: The first point can't draw to a previous point.
@@ -196,7 +195,7 @@ public abstract class CartesianDataPlot extends CartesianChartCanvas {
                                          * yScale );
 
             // Calculate the mid-point extrapolated from the first point.
-            long midX = xPos - Math.round( 0.5d * deltaX );
+            long midX = xPos - StrictMath.round( 0.5d * deltaX );
 
             // Draw a bar line from the first point towards the extrapolated
             // mid-way point, at the first point's height.
@@ -211,7 +210,7 @@ public abstract class CartesianDataPlot extends CartesianChartCanvas {
                     * yScale );
 
             // Calculate the mid-point extrapolated from the last point.
-            midX = xPos + Math.round( 0.5d * deltaX );
+            midX = xPos + StrictMath.round( 0.5d * deltaX );
 
             // Draw a bar line from the last point towards the extrapolated
             // mid-way point, at the last point's height.
@@ -286,9 +285,9 @@ public abstract class CartesianDataPlot extends CartesianChartCanvas {
             final int[] yCoordinatesRounded
                     = new int[ numberOfCoordinatesTransformed ];
             for ( int i = 0; i < numberOfCoordinatesTransformed; i++ ) {
-                xCoordinatesRounded[ i ] = ( int ) Math.round(
+                xCoordinatesRounded[ i ] = ( int ) StrictMath.round(
                         xCoordinatesTransformed[ i ] );
-                yCoordinatesRounded[ i ] = ( int ) Math.round(
+                yCoordinatesRounded[ i ] = ( int ) StrictMath.round(
                         yCoordinatesTransformed[ i ] );
             }
             final GeneralPath path = ShapeUtilities.makePolyline(
@@ -482,21 +481,21 @@ public abstract class CartesianDataPlot extends CartesianChartCanvas {
             // alternating with a blank space 2/3 the watermark width, and even
             // rows leading with white space. The odd and even rows themselves
             // are spaced apart by the height of the watermark.
-            final int plotWidth = Math.abs( getLrx() - getUlx() );
-            final int plotHeight = Math.abs( getUly() - getLry() );
+            final int plotWidth = StrictMath.abs( getLrx() - getUlx() );
+            final int plotHeight = StrictMath.abs( getUly() - getLry() );
             final Image watermarkImage = watermarkIcon.getImage();
             final int watermarkWidth = watermarkImage.getWidth( null );
             final int watermarkHeight = watermarkImage.getHeight( null );
-            final int blankingWidth = ( int ) FastMath.round(
+            final int blankingWidth = ( int ) StrictMath.round(
                     ( 2.0d * watermarkWidth ) / 3.0d );
             final int blankingHeight = watermarkHeight;
 
             // NOTE: Virtual rows consist of a pair of left-justified and
             // left-offset rows; each one followed by a blanking row.
-            final int numRows = ( int ) FastMath.ceil(
+            final int numRows = ( int ) StrictMath.ceil(
                     ( plotHeight + blankingHeight ) / ( 2.0d * ( watermarkHeight
                                                                  + blankingHeight ) ) );
-            final int numCols = ( int ) FastMath.ceil(
+            final int numCols = ( int ) StrictMath.ceil(
                     ( double ) ( plotWidth + blankingWidth ) / ( watermarkWidth
                                                                  + blankingWidth ) );
 

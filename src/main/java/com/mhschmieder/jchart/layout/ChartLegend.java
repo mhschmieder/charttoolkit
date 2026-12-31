@@ -504,9 +504,9 @@ public class ChartLegend extends JxVectorizationPanel {
                                     dataSetIndex );
                             if ( legendIcon != null ) {
                                 // Paint the image icon for the legend key.
-                                final int iconOffsetHz = ( int ) Math.floor(
+                                final int iconOffsetHz = ( int ) StrictMath.floor(
                                         0.5d * ICON_SIZE );
-                                final int iconOffsetVt = ( int ) Math.floor(
+                                final int iconOffsetVt = ( int ) StrictMath.floor(
                                         0.25 * ICON_SIZE );
                                 final int legendLabelX = legendLabel.getX();
                                 final int legendLabelY = legendLabel.getY();

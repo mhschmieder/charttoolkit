@@ -30,8 +30,6 @@
  */
 package com.mhschmieder.jchart.layout;
 
-import org.apache.commons.math3.util.FastMath;
-
 import java.text.NumberFormat;
 
 // TODO: remove the need for this semi-log-x subclass and find a way to better
@@ -77,7 +75,7 @@ public class SemiLogVectorizationSignalPlot extends CartesianDataPlot {
     protected final void addXTicInUserUnits( final String label,
                                              final double positionInUserUnits ) {
         // Since the X Axis is logged, the position must also be logged.
-        final double positionInLogUserUnits = FastMath.log10(
+        final double positionInLogUserUnits = StrictMath.log10(
                 positionInUserUnits );
         addXTic( label, positionInLogUserUnits );
     }
@@ -138,7 +136,7 @@ public class SemiLogVectorizationSignalPlot extends CartesianDataPlot {
         final double xLog[] = new double[ x.length ];
         for ( int i = 0; i < x.length; i++ ) {
             xLog[ i ] = ( x[ i ] > 0.0d )
-                        ? FastMath.log10( x[ i ] )
+                        ? StrictMath.log10( x[ i ] )
                         : Double.NEGATIVE_INFINITY;
         }
 
@@ -148,8 +146,8 @@ public class SemiLogVectorizationSignalPlot extends CartesianDataPlot {
     protected final void setXRangeInUserUnits( final double xMin,
                                                final double xMax ) {
         // Since the X Axis is logged, the values must also be logged.
-        final double xMinInLogUserUnits = FastMath.log10( xMin );
-        final double xMaxInLogUserUnits = FastMath.log10( xMax );
+        final double xMinInLogUserUnits = StrictMath.log10( xMin );
+        final double xMaxInLogUserUnits = StrictMath.log10( xMax );
 
         setXRange( xMinInLogUserUnits, xMaxInLogUserUnits );
     }
@@ -165,8 +163,8 @@ public class SemiLogVectorizationSignalPlot extends CartesianDataPlot {
                                        final double xMax,
                                        final double yMax ) {
         // Since the X Axis is logged the values must also be logged.
-        final double xMinInLogUserUnits = FastMath.log10( xMin );
-        final double xMaxInLogUserUnits = FastMath.log10( xMax );
+        final double xMinInLogUserUnits = StrictMath.log10( xMin );
+        final double xMaxInLogUserUnits = StrictMath.log10( xMax );
 
         zoom( xMinInLogUserUnits, ymin, xMaxInLogUserUnits, yMax );
     }

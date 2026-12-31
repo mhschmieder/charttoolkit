@@ -31,9 +31,9 @@
 package com.mhschmieder.jchart.layout;
 
 import com.mhschmieder.jgraphics.render.HighlightStroke;
-import com.mhschmieder.jmath.MathConstants;
-import com.mhschmieder.jmath.MathUtilities;
-import org.apache.commons.math3.util.FastMath;
+import com.mhschmieder.jmath.util.MathConstants;
+import com.mhschmieder.jmath.util.XMath;
+import com.mhschmieder.jmath.util.XPrecision;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -136,63 +136,81 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
     // computed ratio and in case we provide programmatic support for changing
     // its value (this then gives us our defined default value).
     private static final float WATERMARK_OPACITY_DEFAULT = 0.15f;
+
     // Declare a variable to hold the watermark opacity value.
     protected final float watermarkOpacity;
+
     // NOTE: subjective tic length.
     private final int ticLength = 5;
+
     /**
      *
      */
     public double xBottom = Double.MAX_VALUE;
+
     /**
      *
      */
     public double xTop = -Double.MAX_VALUE;
+
     /**
      *
      */
     public double yBottom = Double.MAX_VALUE;
+
     /**
      *
      */
     public double yTop = -Double.MAX_VALUE;
+
     // Number format cache used for locale-specific number formatting.
     public NumberFormat numberFormat;
+
     // The range of the data to be plotted.
     protected double xMin = 0.0d;
     protected double xMax = 0.0d;
     protected double yMin = 0.0d;
     protected double yMax = 0.0d;
+
     /**
      *
      */
     protected boolean xLog = false;
     protected boolean yLog = false;
+
     /**
      * Scaling used for the vertical axis in plotting points. The units are
      * pixels/unit, where unit is the units of the Y axis.
      */
     protected double yScale = 1.0d;
+
     /**
      * Scaling used for the horizontal axis in plotting points. The units are
      * pixels/unit, where unit is the units of the X axis.
      */
     protected double xScale = 1.0d;
+
     protected String xUnits;
     protected String yUnits;
+
     // Stroke for non-highlighted objects.
     protected BasicStroke defaultStroke;
+
     // Stroke for drag boxes and highlighted objects.
     protected BasicStroke dashStroke;
+
     // Use an image icon to load the watermark.
     protected ImageIcon watermarkIcon;
     // Declare a flag for whether to use the watermark or not.
     protected boolean useWatermark;
+
     // The factor we pad by so that we don't plot points on the axes.
     private double padding = 0.05d;
+
     // Cache whether the ranges have been given or not.
     private boolean xRangeGiven = false;
     private boolean yRangeGiven = false;
+
     /**
      *
      */
@@ -200,19 +218,23 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
     private double xHighGiven;
     private double yLowGiven;
     private double yHighGiven;
+
     /**
      *
      */
     private boolean gridOn = true;
+
     /**
      *
      */
     private double gridScale = 1.0d;
+
     /**
      * The starting positions of the x-axis and y-axis labels.
      */
     private int ySPos = 0;
     private int xSPos = 0;
+
     /**
      * The starting positions of the x-axis and y-axis tic marks.
      */
@@ -220,26 +242,31 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
     private int ticTopY = 1;
     private int ticBottomX = 1;
     private int ticBottomY = 0;
+
     /**
      *
      */
     private int labelHeight = 2;
     private int halfLabelHeight = 1;
+
     /**
      *
      */
     private String xLabels[];
     private String yLabels[];
     private int yLabelWidths[];
+
     /**
      *
      */
-    private String superscript = "";               //$NON-NLS-1$
+    private String superscript = "";
+
     /**
      *
      */
     private int preferredWidth = 500;
     private int preferredHeight = 300;
+
     /**
      *
      */
@@ -248,20 +275,24 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
      *
      */
     private boolean aspectRatioApplied = false;
+
     /**
      *
      */
     private double aspectRatio = 0.0d;
+
     /**
      *
      */
     private double xStep = 1.0d;
     private double yStep = 1.0d;
+
     /**
      *
      */
     private double xStart = 1.0d;
     private double yStart = 1.0d;
+
     /**
      *
      */
@@ -269,16 +300,19 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
     private double xTicMax = 0.0d;
     private double yTicMin = 0.0d;
     private double yTicMax = 0.0d;
+
     /**
      *
      */
     private boolean xExpAligned = false;
     private boolean yExpAligned = false;
+
     /**
      *
      */
     private double yTicScale = 0.0d;
     private double xTicScale = 0.0d;
+
     /**
      *
      */
@@ -286,6 +320,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
     private Font superscriptFont;
     private Font ticFont;
     private Font unitsFont;
+
     /**
      *
      */
@@ -293,12 +328,16 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
     private FontMetrics superscriptFontMetrics;
     private FontMetrics ticFontMetrics;
     private FontMetrics unitsFontMetrics;
+
     // Cache the size of the widest label.
     private int widestTicLabel = 0;
+
     // Used for log axes. Index into vector of axis labels.
     private int gridCurJuke = 0;
+
     // Used for log axes. Base of the grid.
     private double gridBase = 0.0d;
+
     /**
      *
      */
@@ -306,6 +345,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
     private String xUnitsSublabel;
     private String yLabel;
     private String yUnitsSublabel;
+
     /**
      *
      */
@@ -313,6 +353,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
     private List< String > xTicLabels;
     private List< Double > yTics;
     private List< String > yTicLabels;
+
     /**
      *
      */
@@ -320,28 +361,35 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
     private int numberOfYTics = 1;
     private int xTicIndex = 0;
     private int yTicIndex = 0;
+
     // Indicator of whether X and Y range has been first specified.
     private boolean originalXRangeGiven = false;
     private boolean originalYRangeGiven = false;
+
     // First values specified to setXRange() and setYRange().
     private double originalXLow = 0.0d;
     private double originalXHigh = 0.0d;
     private double originalYLow = 0.0d;
     private double originalYHigh = 0.0d;
+
     // Indicator of whether to override the computed maximum fraction digits.
     private boolean maxFractionDigitsOverride = false;
+
     // The maximum fraction digits for displaying labels (if overridden)
     private int maxFractionDigits = 1;
+
     // Indicator of whether to override the computed minimum fraction digits.
     private boolean minFractionDigitsOverride = false;
+
     // The minimum fraction digits for displaying labels (if overridden)
     private int minFractionDigits = 0;
 
     /*
      * Constructs a Cartesian plot box with a default configuration.
      */
-    protected CartesianChartCanvas( final boolean watermarkInUse,
-                                    final String jarRelativeWatermarkIconFilename ) {
+    protected CartesianChartCanvas(
+            final boolean watermarkInUse,
+            final String jarRelativeWatermarkIconFilename ) {
         // Always call the superclass constructor first!
         super();
 
@@ -356,7 +404,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
         }
     }
 
-    private final void initPanel( final String jarRelativeWatermarkIconFilename ) {
+    private void initPanel( final String jarRelativeWatermarkIconFilename ) {
         // Load all JAR-resident resources associated with this class.
         loadResources( jarRelativeWatermarkIconFilename );
 
@@ -379,7 +427,8 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
     }
 
     // Load all the common JAR-resident resources for the plot.
-    protected void loadResources( final String jarRelativeWatermarkIconFilename ) {
+    protected void loadResources(
+            final String jarRelativeWatermarkIconFilename ) {
         // Demand-load the watermark icon into a thread-safe image icon that is
         // immediately available.
         if ( ( jarRelativeWatermarkIconFilename == null )
@@ -396,7 +445,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
     // Utility method to round position up to the nearest value in the grid.
     public static double gridRoundUp( final List< Double > grid,
                                       final double position ) {
-        final double x = position - Math.floor( position );
+        final double x = position - StrictMath.floor( position );
         int i;
         final int numberOfGridSteps = grid.size();
         for ( i = 0;
@@ -406,7 +455,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
 
         return ( i >= numberOfGridSteps )
                ? position
-               : Math.floor( position ) + grid.get( i );
+               : StrictMath.floor( position ) + grid.get( i );
     }
 
     /**
@@ -447,15 +496,15 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
         yTicLabels.add( label );
     }
 
-    private final void adjustAxesAndLabelCoordinates( final Rectangle drawRect ) {
+    private void adjustAxesAndLabelCoordinates( final Rectangle drawRect ) {
         // Number of vertical tic marks depends on the height of the font for
         // labeling tics and the height of the window.
         labelHeight = ticFontMetrics.getHeight();
-        halfLabelHeight = ( int ) FastMath.round( 0.5d * labelHeight );
+        halfLabelHeight = ( int ) StrictMath.round( 0.5d * labelHeight );
 
         // Determine scaling annotation for x axis.
         if ( xLog ) {
-            xExp = ( int ) Math.floor( xTicMin );
+            xExp = ( int ) StrictMath.floor( xTicMin );
         }
         superscript = Integer.toString( xExp );
 
@@ -463,7 +512,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
         if ( ( xExp != 0 ) && ( xTics == null ) ) {
             // NOTE: 5 pixel padding on the bottom
             bottomInset =
-                    ( int ) FastMath.round( 0.5d * ( 3.0d * labelHeight ) ) + 5;
+                    ( int ) StrictMath.round( 0.5d * ( 3.0d * labelHeight ) ) + 5;
         }
 
         // NOTE: 5 pixel padding on the bottom.
@@ -486,7 +535,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
                                         && !chartTitle.trim().isEmpty();
         final int stringHeight = titleFontMetrics.getHeight();
         uly = ( chartTitleValid && ( yExp == 0 ) )
-              ? ( int ) FastMath.round( 0.5 * stringHeight ) + 2
+              ? ( int ) StrictMath.round( 0.5 * stringHeight ) + 2
                 + chartInsets.top
               : chartInsets.top;
 
@@ -506,7 +555,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
         if ( yTics != null ) {
             for ( final String label : yTicLabels ) {
                 final int labelWidth = ticFontMetrics.stringWidth( label );
-                widestTicLabel = FastMath.max( widestTicLabel, labelWidth );
+                widestTicLabel = StrictMath.max( widestTicLabel, labelWidth );
             }
         }
 
@@ -536,23 +585,23 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
         // a way to hold off since we need the tic width metrics here.
         if ( aspectRatioApplied ) {
             if ( aspectRatio == 1.0d ) {
-                final int dimension = FastMath.min( chartSize.width,
+                final int dimension = StrictMath.min( chartSize.width,
                                                     chartSize.height );
                 chartSize.width = dimension;
                 chartSize.height = dimension;
             }
             else if ( aspectRatio < 1.0d ) {
-                final double minWidth = FastMath.min(
+                final double minWidth = StrictMath.min(
                         chartSize.height * aspectRatio, chartSize.width );
-                chartSize.width = ( int ) FastMath.round( minWidth );
-                chartSize.height = ( int ) FastMath.round(
+                chartSize.width = ( int ) StrictMath.round( minWidth );
+                chartSize.height = ( int ) StrictMath.round(
                         chartSize.width / aspectRatio );
             }
             else {
-                final double minHeight = FastMath.min(
+                final double minHeight = StrictMath.min(
                         chartSize.width / aspectRatio, chartSize.height );
-                chartSize.height = ( int ) FastMath.round( minHeight );
-                chartSize.width = ( int ) FastMath.round(
+                chartSize.height = ( int ) StrictMath.round( minHeight );
+                chartSize.width = ( int ) StrictMath.round(
                         chartSize.height * aspectRatio );
             }
 
@@ -614,7 +663,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
     private void autoXTics() {
         // Figure out how many digits after the decimal point will be used.
         final int numberOfFractionalDigits
-                = MathUtilities.getNumberOfFractionalDigits( xStep );
+                = XPrecision.getNumberOfFractionalDigits( xStep );
 
         // NOTE: The following disables first tic. Not a good idea?
         // if (xStart == xMin) { xStart += xStep };
@@ -646,7 +695,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
     private void autoYTics() {
         // Figure out how many digits after the decimal point will be used.
         final int numberOfFractionalDigits
-                = MathUtilities.getNumberOfFractionalDigits( yStep );
+                = XPrecision.getNumberOfFractionalDigits( yStep );
 
         // NOTE: The following disables first tic. Not a good idea?
         // if (yStart == yMin) { yStart += yStep };
@@ -799,7 +848,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
 
             // Center the X-axis label over the plotting region, not over the
             // window.
-            final int labelx = ulx + ( int ) Math.round(
+            final int labelx = ulx + ( int ) StrictMath.round(
                     0.5d * ( chartSize.width - stringWidth ) );
             g2.drawString( xLabel, labelx, ySPos );
             if ( xUnitsSublabel != null ) {
@@ -875,7 +924,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
                 // Draw the tic label.
                 // NOTE: 3 pixel spacing between axis and labels.
                 if ( xTicLabel != null ) {
-                    final int labelXPos = ticX - ( int ) Math.ceil(
+                    final int labelXPos = ticX - ( int ) StrictMath.ceil(
                             0.5d * ticFontMetrics.stringWidth( xTicLabel ) );
                     final int labelYPos = lry + 3 + labelHeight;
                     g2.drawString( xTicLabel, labelXPos, labelYPos );
@@ -887,12 +936,10 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
 
                 // If the step is greater than 1, clamp it to 1 so that we draw
                 // the unlabeled grid lines for each integer interval.
-                final double tmpStep = ( xStep > 1.0d )
-                                       ? 1.0d
-                                       : xStep;
+                final double tmpStep = StrictMath.min( xStep, 1.0d );
 
                 // Recalculate the start using the new step.
-                xTmpStart = tmpStep * Math.ceil( xTicMin / tmpStep );
+                xTmpStart = tmpStep * StrictMath.ceil( xTicMin / tmpStep );
 
                 final List< Double > unlabeledGrid = gridInit( xTmpStart,
                                                                tmpStep,
@@ -920,7 +967,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
                 }
 
                 if ( needExponent ) {
-                    xExp = ( int ) Math.floor( xTmpStart );
+                    xExp = ( int ) StrictMath.floor( xTmpStart );
                     g2.setFont( superscriptFont );
                     g2.drawString( Integer.toString( xExp ),
                                    xSPos,
@@ -951,7 +998,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
 
                 // Find the start position of x label.
                 // NOTE: 3 pixel spacing between axis and labels.
-                final int labelXCenterToEdge = ( int ) Math.ceil(
+                final int labelXCenterToEdge = ( int ) StrictMath.ceil(
                         0.5d * ticFontMetrics.stringWidth( label ) );
                 final int labelXPos = ticX - labelXCenterToEdge;
                 final int labelYPos = lry + 3 + labelHeight;
@@ -1002,10 +1049,10 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
                                            : yLabel;
             final int stringWidth = labelFontMetrics.stringWidth(
                     yLabelWithUnits );
-            final int labelX = ( int ) Math.round(
+            final int labelX = ( int ) StrictMath.round(
                     0.5d * ( labelFontMetrics.getHeight()
                              + chartInsets.left ) );
-            final int labelY = uly + ( int ) Math.round(
+            final int labelY = uly + ( int ) StrictMath.round(
                     0.5d * ( ( lry - uly ) + stringWidth ) );
             g2.translate( labelX, labelY );
             g2.rotate( -MathConstants.HALF_PI );
@@ -1017,7 +1064,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
             g2.rotate( MathConstants.HALF_PI );
             g2.translate( -labelX, -labelY );
             if ( yUnitsSublabel != null ) {
-                final int unitsX = ( int ) Math.round(
+                final int unitsX = ( int ) StrictMath.round(
                         0.5d * ( unitsFontMetrics.getHeight()
                                  + chartInsets.left ) );
                 final int unitsY = labelY
@@ -1101,8 +1148,8 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
                 // NOTE: 4 pixel spacing between axis and labels.
                 if ( yTicLabel != null ) {
                     final int labelXPos = ulx - yLabelWidths[ yTicIndex++ ] - 4;
-                    final int labelYPos = ticY + ( int ) Math.ceil(
-                            0.3333d * labelHeight );
+                    final int labelYPos = ticY + ( int ) StrictMath.ceil(
+                            0.333_3d * labelHeight );
                     g2.drawString( yTicLabel, labelXPos, labelYPos );
                 }
             }
@@ -1116,9 +1163,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
                 if ( unlabeledGrid.size() > 0 ) {
                     // If the step is greater than 1, clamp it to 1 so that we
                     // draw the unlabeled grid lines for each integer interval.
-                    final double tmpStep = ( yStep > 1.0d )
-                                           ? 1.0d
-                                           : yStep;
+                    final double tmpStep = StrictMath.min( yStep, 1.0d );
 
                     for ( double yPos = getNextGridStep( unlabeledGrid,
                                                          yStart,
@@ -1142,7 +1187,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
 
                 // If we zoomed in, we need the exponent
                 yExp = needExponent
-                       ? ( int ) Math.floor( yTmpStart )
+                       ? ( int ) StrictMath.floor( yTmpStart )
                        : 0;
             }
 
@@ -1224,17 +1269,17 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
             // Limit to 10 iterations
             int count = 0;
             while ( count++ <= 10 ) {
-                xStep = MathUtilities.roundUp(
+                xStep = XMath.roundUp(
                         ( xTicMax - xTicMin ) / numberOfXTics );
 
                 // Compute the width of a label for this xStep
                 numberOfFractionalDigits
-                        = MathUtilities.getNumberOfFractionalDigits( xStep );
+                        = XPrecision.getNumberOfFractionalDigits( xStep );
 
                 // Number of integer digits is the maximum of two end points
                 int intdigits
-                        = MathUtilities.getNumberOfIntegerDigits( xTicMax );
-                final int inttemp = MathUtilities.getNumberOfIntegerDigits(
+                        = XPrecision.getNumberOfIntegerDigits( xTicMax );
+                final int inttemp = XPrecision.getNumberOfIntegerDigits(
                         xTicMin );
                 if ( intdigits < inttemp ) {
                     intdigits = inttemp;
@@ -1262,13 +1307,13 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
         // removed (and the associated grid scale variable and methods) once
         // the invoker has been re-implemented to always generate appropriate
         // manual grids/tics.
-        numberOfXTics = ( int ) Math.floor( numberOfXTics / gridScale );
+        numberOfXTics = ( int ) StrictMath.floor( numberOfXTics / gridScale );
 
         // Compute x increment.
-        xStep = MathUtilities.roundUp( ( xTicMax - xTicMin ) / numberOfXTics );
+        xStep = XMath.roundUp( ( xTicMax - xTicMin ) / numberOfXTics );
 
         // Compute x starting point so it is a multiple of xStep.
-        xStart = xStep * Math.ceil( xTicMin / xStep );
+        xStart = xStep * StrictMath.ceil( xTicMin / xStep );
 
         // These do not get used unless tics are automatic, but the compiler is
         // not smart enough to allow us to reference them in two distinct
@@ -1294,13 +1339,13 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
         // removed (and the associated grid scale variable and methods) once
         // the invoker has been re-implemented to always generate appropriate
         // manual grids/tics.
-        numberOfYTics = ( int ) Math.floor( numberOfYTics / gridScale );
+        numberOfYTics = ( int ) StrictMath.floor( numberOfYTics / gridScale );
 
         // Compute y increment.
-        yStep = MathUtilities.roundUp( ( yTicMax - yTicMin ) / numberOfYTics );
+        yStep = XMath.roundUp( ( yTicMax - yTicMin ) / numberOfYTics );
 
         // Compute y starting point so it is a multiple of yStep.
-        yStart = yStep * Math.ceil( yTicMin / yStep );
+        yStart = yStep * StrictMath.ceil( yTicMin / yStep );
 
         // These do not get used unless tics are automatic, but the compiler is
         // not smart enough to allow us to reference them in two distinct
@@ -1368,17 +1413,17 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
                 results = "1e" + results;
             }
             else {
-                results = getFormattedNumber( FastMath.pow( 10.0d,
+                results = getFormattedNumber( StrictMath.pow( 10.0d,
                                                             fractionalPart ),
                                               numberOfFractionalDigits );
             }
         }
         else {
-            if ( Math.abs( fractionalPart ) < 0.001 ) {
+            if ( StrictMath.abs( fractionalPart ) < 0.001 ) {
                 results = "1e" + results;
             }
             else {
-                results = getFormattedNumber( FastMath.pow( 10.0d,
+                results = getFormattedNumber( StrictMath.pow( 10.0d,
                                                             ( fractionalPart
                                                               * 10 ) ),
                                               numberOfFractionalDigits );
@@ -1396,11 +1441,11 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
                                                final int numberOfFractionalDigits ) {
         final int minFracDigits = ( !minFractionDigitsOverride )
                                   ? numberOfFractionalDigits
-                                  : FastMath.min( minFractionDigits,
+                                  : StrictMath.min( minFractionDigits,
                                                   numberOfFractionalDigits );
         final int maxFracDigits = ( !maxFractionDigitsOverride )
                                   ? numberOfFractionalDigits
-                                  : FastMath.min( maxFractionDigits,
+                                  : StrictMath.min( maxFractionDigits,
                                                   numberOfFractionalDigits );
         numberFormat.setMinimumFractionDigits( minFracDigits );
         numberFormat.setMaximumFractionDigits( maxFracDigits );
@@ -1490,7 +1535,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
             final int numberOfGridSteps = grid.size();
             if ( ++gridCurJuke >= numberOfGridSteps ) {
                 gridCurJuke = 0;
-                gridBase += Math.ceil( step );
+                gridBase += StrictMath.ceil( step );
             }
             if ( gridCurJuke >= numberOfGridSteps ) {
                 return pos + step;
@@ -1754,7 +1799,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
 
         final List< Double > grid = new ArrayList<>( 10 );
         // grid.addElement(Double.valueOf(0.0));
-        final double ratio = FastMath.pow( 10.0d, step );
+        final double ratio = StrictMath.pow( 10.0d, step );
         int ngrid = 1;
         if ( labeled ) {
             // Set up the number of grid lines that will be labeled
@@ -1769,7 +1814,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
                     ngrid = 10;
                 }
                 else {
-                    ngrid = ( int ) Math.rint( 1.0d / step );
+                    ngrid = ( int ) StrictMath.rint( 1.0d / step );
                 }
             }
         }
@@ -1796,8 +1841,8 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
 
         int oldgridi = 0;
         for ( int i = 0; i < ngrid; i++ ) {
-            final double gridval = ( i / ngrid ) * 10.0d;
-            double logval = FastMath.log10( gridval );
+            final double gridval = ( ( double ) i / ngrid ) * 10.0d;
+            double logval = StrictMath.log10( gridval );
             if ( logval == Double.NEGATIVE_INFINITY ) {
                 logval = 0.0d;
             }
@@ -1819,8 +1864,8 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
                     if ( oldgridi < numberOfOldGridSteps ) {
                         // Using == on doubles is bad if the numbers are close,
                         // but not exactly equal.
-                        if ( Math.abs( oldgrid.get( oldgridi ) - logval )
-                             > 0.00001d ) {
+                        if ( StrictMath.abs( oldgrid.get( oldgridi ) - logval )
+                             > 0.000_01d ) {
                             grid.add( logval );
                         }
                     }
@@ -1839,7 +1884,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
         final double lowAdjusted = ( low == -0d )
                                    ? 0.0d
                                    : low;
-        gridBase = Math.floor( lowAdjusted );
+        gridBase = StrictMath.floor( lowAdjusted );
         final double x = lowAdjusted - gridBase;
 
         // Set gridCurJuke so that the value in grid is greater than
@@ -2153,13 +2198,13 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
         }
 
         // Find the exponent for the largest magnitude x value.
-        final double largest = FastMath.max( FastMath.abs( xMin ),
-                                             FastMath.abs( xMax ) );
-        xExp = ( int ) FastMath.floor( FastMath.log10( largest ) );
+        final double largest = StrictMath.max( StrictMath.abs( xMin ),
+                                             StrictMath.abs( xMax ) );
+        xExp = ( int ) StrictMath.floor( StrictMath.log10( largest ) );
 
         // Use the exponent only if it's larger than 3.
         if ( xExp > 3 ) {
-            final double xs = 1.0d / FastMath.pow( 10.0d, xExp );
+            final double xs = 1.0d / StrictMath.pow( 10.0d, xExp );
             xTicMin = xMin * xs;
             xTicMax = xMax * xs;
         }
@@ -2169,8 +2214,8 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
             // decimal places to generate unique labels.
             // NOTE: Even this can result in large tic labels, so we are
             // disabling negative exponents for now.
-            // double xdiff = Math.abs(xMax - xMin);
-            // xExp = (int) Math.floor(FastMath.log10(xdiff));
+            // double xdiff = StrictMath.abs(xMax - xMin);
+            // xExp = (int) StrictMath.floor(StrictMath.log10(xdiff));
 
             // Use the exponent only if it's smaller than -1. This doesn't cover
             // the worst case scenario of a single tic separating two values
@@ -2178,7 +2223,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
             // confusing as it results in large magnitude tic labels. This seems
             // a good compromise solution.
             // if (xExp < -1) {
-            // double xs = 1.0/FastMath.pow(10.0, (double)xExp);
+            // double xs = 1.0/StrictMath.pow(10.0, (double)xExp);
             // xTicMin = xMin*xs;
             // xTicMax = xMax*xs;
             // } else {
@@ -2245,13 +2290,13 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
         }
 
         // Find the exponent for the largest magnitude y value.
-        final double largest = FastMath.max( Math.abs( yMin ),
-                                             FastMath.abs( yMax ) );
-        yExp = ( int ) FastMath.floor( FastMath.log10( largest ) );
+        final double largest = StrictMath.max( StrictMath.abs( yMin ),
+                                             StrictMath.abs( yMax ) );
+        yExp = ( int ) StrictMath.floor( StrictMath.log10( largest ) );
 
         // Use the exponent only if it's larger than 3.
         if ( yExp > 3 ) {
-            final double ys = 1.0d / FastMath.pow( 10.0d, yExp );
+            final double ys = 1.0d / StrictMath.pow( 10.0d, yExp );
             yTicMin = yMin * ys;
             yTicMax = yMax * ys;
         }
@@ -2261,8 +2306,8 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
             // decimal places to generate unique labels.
             // NOTE: Even this can result in large tic labels, so we
             // are disabling negative exponents for now.
-            // double yDiff = Math.abs(yMax - yMin);
-            // yExp = (int) Math.floor(FastMath.log10(yDiff));
+            // double yDiff = StrictMath.abs(yMax - yMin);
+            // yExp = (int) StrictMath.floor(StrictMath.log10(yDiff));
 
             // Use the exponent only if it's smaller than -1. This doesn't cover
             // the worst case scenario of a single tic separating two values
@@ -2270,7 +2315,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
             // confusing as it results in large magnitude tic labels. This seems
             // a good compromise solution.
             // if (yExp < -1) {
-            // double ys = 1.0/FastMath.pow(10.0, (double)yExp);
+            // double ys = 1.0/StrictMath.pow(10.0, (double)yExp);
             // yTicMin = yMin*ys;
             // yTicMax = yMax*ys;
             // } else {
