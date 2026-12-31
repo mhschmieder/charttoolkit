@@ -30,30 +30,35 @@
  */
 package com.mhschmieder.jchart.layout;
 
-import com.mhschmieder.jmath.util.MathConstants;
 import com.mhschmieder.jphysics.acoustics.FrequencySignalUtilities;
 import com.mhschmieder.jphysics.acoustics.RelativeBandwidth;
 
 import java.awt.Dimension;
+import java.io.Serial;
 
 public final class PolarAmplitudePlot extends SemiLogRPolarPlot {
 
+    /**
+     * Unique Serial Version ID for this class, to avoid class loader conflicts.
+     */
+    @Serial
+    private static final long serialVersionUID = 6_560_987_527_681_952_635L;
+
     // Declare the default amplitude values.
     // NOTE: We set a range of -6.0dB (knowing we also gain +6dB headroom).
-    public static final double DEFAULT_AMPLITUDE = -6d;
-    /**
-     * Unique Serial Version ID for this class, to avoid class loader
-     * conflicts.
-     */
-    private static final long serialVersionUID = 6560987527681952635L;
+    public static final double DEFAULT_AMPLITUDE = -6.0d;
+
     // Cache the host window's dimensions so we can avoid coupling projects.
     protected final int _polarResponseViewerWidth;
     protected final int _polarResponseViewerHeight;
+
     // The number of polar data points must be calculated from the angle
     // increment.
     protected final int _numberOfPolarDataPoints;
+
     // Declare the theta polar axis, which is invariant so could be static.
     protected final double[] _theta;
+
     // Declare a string to note the orientation of the polar response data
     // (horizontal vs. vertical)
     protected String _polarOrientation;
@@ -88,7 +93,7 @@ public final class PolarAmplitudePlot extends SemiLogRPolarPlot {
         // Set the final angle separately, so that it always corresponds to 360
         // degrees, as otherwise we don't close the circle and get plotting
         // errors.
-        _theta[ lastValidIndex ] = MathConstants.TWO_PI;
+        _theta[ lastValidIndex ] = StrictMath.TAU;
 
         try {
             initPanel();
@@ -115,10 +120,10 @@ public final class PolarAmplitudePlot extends SemiLogRPolarPlot {
         }
 
         // Set the magnitude units for polar plots.
-        setXUnits( "dBr" ); //$NON-NLS-1$
+        setXUnits( "dBr" );
 
         // Set the initial label and data set.
-        setXLabel( "No Data" ); //$NON-NLS-1$
+        setXLabel( "No Data" );
         setData( amplitude, _theta );
     }
 

@@ -31,7 +31,6 @@
 module jchart {
     exports com.mhschmieder.jchart.chart;
     exports com.mhschmieder.jchart.layout;
-    requires commons.math3;
     requires java.desktop;
     requires jgraphics;
     requires jgui;
