@@ -1419,7 +1419,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
             }
         }
         else {
-            if ( StrictMath.abs( fractionalPart ) < 0.001 ) {
+            if ( StrictMath.abs( fractionalPart ) < 0.001d ) {
                 results = "1e" + results;
             }
             else {
@@ -1864,8 +1864,8 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
                     if ( oldgridi < numberOfOldGridSteps ) {
                         // Using == on doubles is bad if the numbers are close,
                         // but not exactly equal.
-                        if ( StrictMath.abs( oldgrid.get( oldgridi ) - logval )
-                             > 0.000_01d ) {
+                        if ( StrictMath.abs( oldgrid.get( oldgridi )
+                                             - logval ) > 0.000_01d ) {
                             grid.add( logval );
                         }
                     }
