@@ -47,7 +47,6 @@ import java.awt.geom.Line2D;
 import java.awt.geom.Point2D;
 import java.text.NumberFormat;
 import java.util.Arrays;
-import java.util.Locale;
 
 /**
  * Class <code>SemiLogRPolarChart</code> contains methods to plot <i>(x,y)</i>
@@ -281,7 +280,7 @@ public class SemiLogRPolarPlot extends ChartCanvas {
     protected final void initNumberFormatters() {
         // Cache the number formats so that we don't have to get information
         // about locale from the OS each time we format a number.
-        numberFormat = NumberFormat.getNumberInstance( Locale.getDefault() );
+        numberFormat = NumberFormat.getNumberInstance();
 
         // Set the precision for floating-point text formatting.
         numberFormat.setMinimumFractionDigits( 0 );

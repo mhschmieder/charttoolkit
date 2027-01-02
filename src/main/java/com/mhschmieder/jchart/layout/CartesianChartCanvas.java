@@ -47,7 +47,6 @@ import java.net.URL;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 import javax.swing.ImageIcon;
 
@@ -419,7 +418,7 @@ public abstract class CartesianChartCanvas extends ChartCanvas {
     protected final void initNumberFormatters() {
         // Cache the number formats so that we don't have to get information
         // about locale from the OS each time we format a number.
-        numberFormat = NumberFormat.getNumberInstance( Locale.getDefault() );
+        numberFormat = NumberFormat.getNumberInstance();
 
         // Set the precision for floating-point text formatting.
         numberFormat.setMinimumFractionDigits( 0 );

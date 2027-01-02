@@ -45,10 +45,12 @@ public enum GridResolution {
     MEDIUM,
     FINE;
 
-    public static final GridResolution fromCanonicalString( final String gridResolutionCanonicalString ) {
+    public static final GridResolution fromCanonicalString(
+            final String gridResolutionCanonicalString ) {
         return ( gridResolutionCanonicalString != null )
                ?
-               valueOf( gridResolutionCanonicalString.toUpperCase( Locale.ENGLISH ) )
+               valueOf( gridResolutionCanonicalString.toUpperCase(
+                       Locale.ROOT ) )
                : defaultValue();
     }
 
@@ -57,6 +59,6 @@ public enum GridResolution {
     }
 
     public final String toCanonicalString() {
-        return toString().toLowerCase( Locale.ENGLISH );
+        return toString().toLowerCase( Locale.ROOT );
     }
 }
